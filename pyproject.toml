@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfdomainstats"
+dynamic = ["version"]
+description = "Native macOS app that keeps your Cloudflare analytics in a local SQLite database"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+classifiers = [
+  "Environment :: MacOS X :: Cocoa",
+  "Operating System :: MacOS :: MacOS X",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+dependencies = [
+  "pyobjc-framework-Cocoa>=10",
+  "pyobjc-framework-Security>=10",
+  "pyobjc-framework-Quartz>=10",
+  "pyobjc-framework-MapKit>=10",
+  "pyobjc-framework-CoreLocation>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+cfstats = "cfstats.cli:main"
+
+[tool.setuptools]
+packages = ["cfstats"]
+
+[tool.setuptools.dynamic]
+version = { attr = "cfstats.__version__" }
+
+[tool.setuptools.package-data]
+cfstats = ["assets/world_countries.json"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "I", "UP"]
+ignore = ["B008", "UP017"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

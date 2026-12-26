@@ -1,0 +1,5 @@
+pyobjc-framework-Cocoa>=10
+pyobjc-framework-Security>=10
+pyobjc-framework-Quartz>=10
+pyobjc-framework-MapKit>=10
+pyobjc-framework-CoreLocation>=10
